@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   node_utils.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: elubin <eliott.lubin-gueydon-de-dives@lea  +#+  +:+       +#+        */
+/*   By: gcoffy <gauthier.coffy@learner.42.tech>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 23:02:43 by elubin            #+#    #+#             */
-/*   Updated: 2026/12/15 23:02:43 by elubin           ###   ########.fr       */
+/*   Updated: 2026/12/16 15:12:04 by gcoffy           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,7 +68,7 @@ void	node_add_back(t_node **head, t_node *new)
 void	node_clear(t_node **head)
 {
 	t_node	*tmp;
- 
+
 	if (!head)
 		return ;
 	while (*head)
