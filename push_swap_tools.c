@@ -13,15 +13,16 @@
 
 #include "Libft2/libft.h"
 #include "push_swap.h"
+#include <stdio.h>
 
-float compute_disorder(t_stack *stack)
+float compute_disorder(t_node *head)
 {
 	float mistakes;
 	float totals_pairs;
 	t_node *currentA;
 	t_node *currentB;
 
-	currentA = stack->head;
+	currentA = head;
 	mistakes = 0;
 	totals_pairs = 0;
 
@@ -34,6 +35,7 @@ float compute_disorder(t_stack *stack)
 			if (currentA->value > currentB->value)
 				mistakes += 1;
 			currentB = currentB->next;
+
 		}
 		currentA = currentA->next;
 	}
@@ -42,29 +44,93 @@ float compute_disorder(t_stack *stack)
 
 int	main(void)
 {
-	t_stack	*stack;
+	t_node	*stackA = NULL;
 	t_node	*current;
+	t_node	*stackB = NULL;
 	int i = 0;
-	int g[9] = {24, 4, 6, 1, 98, 21, -80, 0, -4};
+	int g[5] = {-5, -3, 16, 8, 1};
+	int f[0] = {};
+	
 
-	stack = malloc(sizeof(t_stack));
-	stack->head = NULL;
-
-	while (i < 9)
+	while (i < 5)
 	{
-		node_add_back(&stack->head, node_new(g[i]));
+		node_add_front(&stackA, node_new(g[i]));
 		i++;
 	}
-
-	stack->size = node_size(stack->head);
-	current = stack->head;
-	printf("Tete : %d\n\n", current->value);
+	i = 0;
+	while (i < 0)
+	{
+		node_add_front(&stackB, node_new(f[i]));
+		i++;
+	}
+	// current = stack;
+	// while (current)
+	// {
+	// 	printf("\n%d",current->value);
+	// 	current = current->next;
+	// }
+	// printf("\n\nTete : %d", stack->value);
+	// current = node_last(stack);
+	// printf("\nBas de pile : %d\n", current->value);
+	// printf("Disorder : %.1f\n\n", compute_disorder(stack));
+	
+	/* --SWAP */
+	// current = stackA;
+	// swap(&stackA);
+	// while (current)
+	// {
+	// 	printf("\n%d",current->value);
+	// 	current = current->next;
+	// }
+	// printf("\n\n");
+	// current = stackB;
+	// while (current)
+	// {
+	// 	printf("\n%d",current->value);
+	// 	current = current->next;
+	// }
+	printf("\n\nA :");
+	current = stackA;
 	while (current)
 	{
-		printf("%d\n",current->value);
+		printf("\n%d",current->value);
 		current = current->next;
 	}
 
-	printf("\n----Disorder----\n%.1f", compute_disorder(stack));
+	simple_sort(&stackA, &stackB);
+
+	printf("\n\nAfter :");
+	current = stackA;
+	while (current)
+	{
+		printf("\n%d",current->value);
+		current = current->next;
+	}
+	// printf("\n\nB :");
+	// current = stackB;
+	// while (current)
+	// {
+	// 	printf("\n%d",current->value);
+	// 	current = current->next;
+	// }
+
+
+	// pb(&stackB, &stackA);
+	// current = stackA;
+	// while (current)
+	// {
+	// 	printf("\n%d",current->value);
+	// 	current = current->next;
+	// }
+	// current = stackB;
+	// printf("\n\n");
+	// while (current)
+	// {
+	// 	printf("\n%d",current->value);
+	// 	current = current->next;
+	// }
 	return (0);
 }
+
+//cc node_utils.c push_swap_tools.c operations1.c operations2.c simple.c *.h -g -Wall -Werror -Wextra
+

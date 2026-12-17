@@ -19,26 +19,22 @@ void	simple_sort(t_node **a, t_node **b)
 	t_node	*tmp;
 
 	current = *a;
-	while (current && current->next)
+	while (current->next)
 	{
 		if (current->value > current->next->value)
 		{
-			while (current && current->next
-				&& current->value > current->next->value)
+			i = 0;
+			tmp = *a;
+			while (tmp != current)
 			{
-				i = 0;
+				push(a, b);
+				i++;
 				tmp = *a;
-				while (tmp != current)
-				{
-					push(b, a);
-					i++;
-					tmp = *a;
-				}
-				s(a);
-				while (i-- > 0)
-					push(a, b);
-				current = *a;
 			}
+			s(a);
+			while (i-- > 0)
+				push(b, a);
+			current = *a;
 		}
 		else
 			current = current->next;
