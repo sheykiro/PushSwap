@@ -6,7 +6,7 @@
 /*   By: gcoffy <gauthier.coffy@learner.42.tech>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 20:10:53 by elubin            #+#    #+#             */
-/*   Updated: 2026/12/17 13:08:03 by gcoffy           ###   ########.fr       */
+/*   Updated: 2026/12/17 17:09:32 by gcoffy           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,21 +39,20 @@ typedef struct s_node
 	struct s_node	*next;
 }					t_node;
 
-
-t_node	*node_new(int value);
-t_node	*node_last(t_node *head);
-int		node_size(t_node *head);
-void	node_add_front(t_node **head, t_node *new);
-void	node_add_back(t_node **head, t_node *new);
-void	node_clear(t_node **head);
-void	s(t_node **head);
-void	ss(t_node **a, t_node **b);
-void	push(t_node **dst, t_node **src);
-void r(t_node **head);
-void rr(t_node **a, t_node **b);
-void reverse_r(t_node **head);
-void rrr(t_node **a, t_node **b);
-int	simple_sort(t_node **a, t_node **b);
+t_node				*node_new(int value);
+t_node				*node_last(t_node *head);
+int					node_size(t_node *head);
+void				node_add_front(t_node **head, t_node *new);
+void				node_add_back(t_node **head, t_node *new);
+void				node_clear(t_node **head);
+void				s(t_node **head);
+void				ss(t_node **a, t_node **b);
+void				push(t_node **dst, t_node **src);
+void				r(t_node **head);
+void				rr(t_node **a, t_node **b);
+void				reverse_r(t_node **head);
+void				rrr(t_node **a, t_node **b);
+int					simple_sort(t_node **a, t_node **b);
 t_node				*node_new(int value);
 t_node				*node_last(t_node *head);
 int					node_size(t_node *head);
@@ -61,5 +60,7 @@ void				node_add_front(t_node **head, t_node *new);
 void				node_add_back(t_node **head, t_node *new);
 void				node_clear(t_node **head);
 long				ft_atoi_long(const char *nptr);
+int					check_duplicate(t_node *head);
+int					check_nb(char *s);
 
 #endif
