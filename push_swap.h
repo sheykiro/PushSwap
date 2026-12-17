@@ -3,37 +3,48 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: elubin <eliott.lubin-gueydon-de-dives@lea  +#+  +:+       +#+        */
+/*   By: gcoffy <gauthier.coffy@learner.42.tech>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 20:10:53 by elubin            #+#    #+#             */
-/*   Updated: 2026/12/15 20:10:53 by elubin           ###   ########.fr       */
+/*   Updated: 2026/12/17 13:08:03 by gcoffy           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef PUSH_SWAP_H
-#define PUSH_SWAP_H
-#include "Libft2/libft.h"
-#include "Printf/ft_printf.h"
+# define PUSH_SWAP_H
+# include "Libft2/libft.h"
+# include "Printf/ft_printf.h"
+# include <limits.h>
+
+typedef enum e_strat
+{
+	STRAT_NULL,
+	STRAT_ADAPTIVE,
+	STRAT_SIMPLE,
+	STRAT_MEDIUM,
+	STRAT_COMPLEX
+
+}					t_strat;
+
+typedef struct s_flags
+{
+	t_strat			strategy;
+	int				bench_mode;
+}					t_flags;
 
 typedef struct s_node
 {
-	int value;
-	int index;
+	int				value;
+	int				index;
 	struct s_node	*next;
-}			t_node;
+}					t_node;
 
-typedef struct s_stack
-{
-	t_node	*head;
-	int	size;
-}			t_stack;
-
-t_node	*node_new(int value);
-t_node	*node_last(t_node *head);
-int		node_size(t_node *head);
-void	node_add_front(t_node **head, t_node *new);
-void	node_add_back(t_node **head, t_node *new);
-void	node_clear(t_node **head);
-
+t_node				*node_new(int value);
+t_node				*node_last(t_node *head);
+int					node_size(t_node *head);
+void				node_add_front(t_node **head, t_node *new);
+void				node_add_back(t_node **head, t_node *new);
+void				node_clear(t_node **head);
+long				ft_atoi_long(const char *nptr);
 
 #endif
