@@ -12,11 +12,12 @@
 
 #include "push_swap.h"
 
-void	simple_sort(t_node **a, t_node **b)
+int	simple_sort(t_node **a, t_node **b)
 {
 	int		i;
 	t_node	*current;
 	t_node	*tmp;
+	int count = 0;
 
 	current = *a;
 	while (current->next)
@@ -30,13 +31,19 @@ void	simple_sort(t_node **a, t_node **b)
 				push(a, b);
 				i++;
 				tmp = *a;
+				count++;
 			}
 			s(a);
+			count++;
 			while (i-- > 0)
+			{
+				count++;
 				push(b, a);
+			}
 			current = *a;
 		}
 		else
 			current = current->next;
 	}
+	return (count);
 }

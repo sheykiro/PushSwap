@@ -48,6 +48,5 @@ void	push(t_node **src, t_node **dst)
 		node_add_front(dst, *src);
 		*src = tmp;
 	}
-
 }
 

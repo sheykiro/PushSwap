@@ -35,7 +35,6 @@ float compute_disorder(t_node *head)
 			if (currentA->value > currentB->value)
 				mistakes += 1;
 			currentB = currentB->next;
-
 		}
 		currentA = currentA->next;
 	}
@@ -48,21 +47,35 @@ int	main(void)
 	t_node	*current;
 	t_node	*stackB = NULL;
 	int i = 0;
-	int g[5] = {-5, -3, 16, 8, 1};
-	int f[0] = {};
+	int g[105] = {
+	-5, -3, 16, 8, 1, -22, -44, 20, 12, 7,
+	-15, -24, 89, -28, 58, -42, -43, -27, 5, 9,
+	79, -44, 93, 0, 89, 57, 6, 64, 100, 21,
+	-49, -10, 58, 37, 21, -11, 5, 36, -24, -27,
+	47, -26, 41, 38, 17, -39, 67, 87, -19, 46,
+	-30, 91, 25, 42, 97, -1, -33, -39, 8, 24,
+	-30, 9, -25, 47, 21, 66, 43, -9, 44, 40,
+	3, 18, -32, -7, 86, 12, -9, 68, 47, 19,
+	92, 6, 33, -36, 8, -42, 30, 52, 18, -34,
+	4, 95, 30, 4, 77, 51, 67, -14, 17, -15,
+	13, 93, 87, 17, 99
+	};
+	
+	// int f[0] = {};
 	
 
-	while (i < 5)
+	while (i < 105)
 	{
 		node_add_front(&stackA, node_new(g[i]));
 		i++;
 	}
 	i = 0;
-	while (i < 0)
-	{
-		node_add_front(&stackB, node_new(f[i]));
-		i++;
-	}
+	printf("Disorder : %.1f\n\n", compute_disorder(stackA));
+	// while (i < 0)
+	// {
+	// 	node_add_front(&stackB, node_new(f[i]));
+	// 	i++;
+	// }
 	// current = stack;
 	// while (current)
 	// {
@@ -89,15 +102,8 @@ int	main(void)
 	// 	printf("\n%d",current->value);
 	// 	current = current->next;
 	// }
-	printf("\n\nA :");
-	current = stackA;
-	while (current)
-	{
-		printf("\n%d",current->value);
-		current = current->next;
-	}
 
-	simple_sort(&stackA, &stackB);
+	i = simple_sort(&stackA, &stackB);
 
 	printf("\n\nAfter :");
 	current = stackA;
@@ -106,6 +112,7 @@ int	main(void)
 		printf("\n%d",current->value);
 		current = current->next;
 	}
+	printf("\ni: %d", i);
 	// printf("\n\nB :");
 	// current = stackB;
 	// while (current)
