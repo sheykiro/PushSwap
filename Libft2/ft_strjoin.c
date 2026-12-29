@@ -12,11 +12,22 @@
 
 #include "libft.h"
 
-char	*ft_strjoin(char const *s1, char const *s2)
+
+char	*ft_strjoin(char *s1, char *s2)
 {
 	char	*dst;
 	int		tsize;
 
+	if (s1 == NULL)
+	{
+		dst = malloc(sizeof(char) * (ft_strlen(s2) + 1));
+		if (dst == NULL)
+			return (NULL);
+		ft_memcpy(dst, s2, ft_strlen(s2));
+		dst[ft_strlen(s2)] = '\0';
+		free(s1);
+		return (dst);
+	}
 	tsize = ft_strlen(s1) + ft_strlen(s2);
 	dst = malloc(sizeof(char) * (tsize + 1));
 	if (dst == NULL)
@@ -24,5 +35,7 @@ char	*ft_strjoin(char const *s1, char const *s2)
 	ft_memcpy(dst, s1, ft_strlen(s1));
 	ft_memcpy(dst + ft_strlen(s1), s2, ft_strlen(s2));
 	dst[tsize] = '\0';
+	free(s1);
 	return (dst);
 }
+

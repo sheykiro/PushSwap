@@ -10,40 +10,33 @@
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "Libft2/libft.h"
 #include "push_swap.h"
 
-int	simple_sort(t_node **a, t_node **b)
+void	simple_sort(t_node **a, char *str)
 {
+	int		size;
 	int		i;
-	t_node	*current;
-	t_node	*tmp;
-	int count = 0;
+	int		swapped;
 
-	current = *a;
-	while (current->next)
+	size = node_size(*a);
+	while (size > 1 && swapped)
 	{
-		if (current->value > current->next->value)
+		swapped = 0;
+		i = 0;
+		while (i < size - 1)
 		{
-			i = 0;
-			tmp = *a;
-			while (tmp != current)
+			if ((*a)->value > (*a)->next->value)
 			{
-				push(a, b);
-				i++;
-				tmp = *a;
-				count++;
+				s(a);
+				ft_strjoin(str, "sa\n");
+				swapped = 1;
 			}
-			s(a);
-			count++;
-			while (i-- > 0)
-			{
-				count++;
-				push(b, a);
-			}
-			current = *a;
+			i++;
+			r(a);
+			ft_strjoin(str, "sa\n");
 		}
-		else
-			current = current->next;
+		r(a);
+		ft_strjoin(str, "sa\n");
 	}
-	return (count);
 }
