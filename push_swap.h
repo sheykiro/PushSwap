@@ -6,7 +6,7 @@
 /*   By: gcoffy <gauthier.coffy@learner.42.tech>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 20:10:53 by elubin            #+#    #+#             */
-/*   Updated: 2026/12/17 17:09:32 by gcoffy           ###   ########.fr       */
+/*   Updated: 2026/12/29 15:22:37 by gcoffy           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,6 @@ typedef enum e_strat
 	STRAT_SIMPLE,
 	STRAT_MEDIUM,
 	STRAT_COMPLEX
-
 }					t_strat;
 
 typedef struct s_flags
@@ -45,6 +44,7 @@ int					node_size(t_node *head);
 void				node_add_front(t_node **head, t_node *new);
 void				node_add_back(t_node **head, t_node *new);
 void				node_clear(t_node **head);
+void				node_error(t_node **head);
 void				s(t_node **head);
 void				ss(t_node **a, t_node **b);
 void				push(t_node **dst, t_node **src);

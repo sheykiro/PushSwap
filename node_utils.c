@@ -6,7 +6,7 @@
 /*   By: gcoffy <gauthier.coffy@learner.42.tech>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 23:02:43 by elubin            #+#    #+#             */
-/*   Updated: 2026/12/16 15:12:04 by gcoffy           ###   ########.fr       */
+/*   Updated: 2026/12/29 15:22:04 by gcoffy           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -78,4 +78,10 @@ void	node_clear(t_node **head)
 		*head = tmp;
 	}
 	*head = NULL;
+}
+
+void	node_error(t_node **head)
+{
+	node_clear(head);
+	exit(1);
 }

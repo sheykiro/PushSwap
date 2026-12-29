@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   main.c                                             :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: gcoffy <gauthier.coffy@learner.42.tech>    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/29 13:05:37 by gcoffy            #+#    #+#             */
+/*   Updated: 2026/12/29 15:23:45 by gcoffy           ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
 
 int	set_flags(int ac, char **av, t_flags *opt)
@@ -5,14 +17,9 @@ int	set_flags(int ac, char **av, t_flags *opt)
 	int	i;
 
 	i = 1;
-	if (!ft_strcmp(av[i], "--bench"))
-	{
-		opt->bench_mode = 1;
-		i++;
-	}
 	while (i < ac && !ft_strncmp(av[i], "--", 2))
 	{
-		if (opt->strategy != STRAT_NULL)
+		if (opt->strategy != STRAT_NULL && ft_strcmp(av[i], "--bench"))
 			return (-1);
 		else if (!ft_strcmp(av[i], "--simple"))
 			opt->strategy = STRAT_SIMPLE;
@@ -22,8 +29,10 @@ int	set_flags(int ac, char **av, t_flags *opt)
 			opt->strategy = STRAT_COMPLEX;
 		else if (!ft_strcmp(av[i], "--adaptive"))
 			opt->strategy = STRAT_ADAPTIVE;
+		else if (!ft_strcmp(av[i], "--bench") && opt->bench_mode != 1)
+			opt->bench_mode = 1;
 		else
-			return (-1);
+			ft_error();
 		i++;
 	}
 	if (opt->strategy == STRAT_NULL)
@@ -40,14 +49,13 @@ t_node	*set_stack(int ac, char **av, int i)
 	while (i < ac)
 	{
 		if (!check_nb(av[i]))
-			return (NULL);
+			node_error(&head);
 		nb = ft_atoi_long(av[i]);
 		if (nb > INT_MAX || nb < INT_MIN)
-			return (NULL);
+			node_error(&head);
 		node_add_front(&head, node_new(nb));
-		// Gérer le fail malloc
 		if (check_duplicate(head))
-			return (NULL);
+			node_error(&head);
 		i++;
 	}
 	return (head);
@@ -56,7 +64,7 @@ t_node	*set_stack(int ac, char **av, int i)
 int	ft_error(void)
 {
 	ft_printf("Error\n");
-	return (1);
+	exit(1);
 }
 
 int	main(int ac, char **av)
@@ -66,20 +74,11 @@ int	main(int ac, char **av)
 	t_node	*a;
 
 	if (ac < 2)
-		return (ft_error());
-	// FREE en cas d'erreur
+		return (0);
 	opt.strategy = STRAT_NULL;
 	opt.bench_mode = 0;
 	start = set_flags(ac, av, &opt);
-	if (start == -1)
-		return (ft_error());
-	// FREE en cas d'erreur
 	a = set_stack(ac, av, start);
-	if (!a)
-		return (ft_error());
-	// FREE en cas d'erreur
-	//
-	//
 	//
 	//
 	// ====== Testing ======== //
