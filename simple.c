@@ -13,7 +13,7 @@
 #include "Libft2/libft.h"
 #include "push_swap.h"
 
-void	simple_sort(t_node **a, char *str)
+void	simple_sort(t_node **a, char **str)
 {
 	int		size;
 	int		i;
@@ -29,14 +29,14 @@ void	simple_sort(t_node **a, char *str)
 			if ((*a)->value > (*a)->next->value)
 			{
 				s(a);
-				ft_strjoin(str, "sa\n");
+				*str = ft_strjoin(*str, "sa\n");
 				swapped = 1;
 			}
 			i++;
 			r(a);
-			ft_strjoin(str, "sa\n");
+			*str = ft_strjoin(*str, "ra\n");
 		}
 		r(a);
-		ft_strjoin(str, "sa\n");
+		*str = ft_strjoin(*str, "ra\n");
 	}
 }

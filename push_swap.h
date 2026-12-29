@@ -52,7 +52,7 @@ void				r(t_node **head);
 void				rr(t_node **a, t_node **b);
 void				reverse_r(t_node **head);
 void				rrr(t_node **a, t_node **b);
-void					simple_sort(t_node **a);
+void	simple_sort(t_node **a, char **str);
 t_node				*node_new(int value);
 t_node				*node_last(t_node *head);
 int					node_size(t_node *head);
