@@ -6,7 +6,7 @@
 /*   By: gcoffy <gauthier.coffy@learner.42.tech>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 20:10:53 by elubin            #+#    #+#             */
-/*   Updated: 2026/12/29 15:22:37 by gcoffy           ###   ########.fr       */
+/*   Updated: 2026/12/29 15:27:46 by gcoffy           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,5 +62,6 @@ void				node_clear(t_node **head);
 long				ft_atoi_long(const char *nptr);
 int					check_duplicate(t_node *head);
 int					check_nb(char *s);
+int					ft_error(void);
 
 #endif
