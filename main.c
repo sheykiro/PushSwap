@@ -6,7 +6,7 @@
 /*   By: gcoffy <gauthier.coffy@learner.42.tech>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/29 13:05:37 by gcoffy            #+#    #+#             */
-/*   Updated: 2026/12/29 15:23:45 by gcoffy           ###   ########.fr       */
+/*   Updated: 2026/12/29 15:35:18 by gcoffy           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,6 +43,7 @@ int	set_flags(int ac, char **av, t_flags *opt)
 t_node	*set_stack(int ac, char **av, int i)
 {
 	t_node	*head;
+	t_node	*node;
 	long	nb;
 
 	head = NULL;
@@ -53,7 +54,10 @@ t_node	*set_stack(int ac, char **av, int i)
 		nb = ft_atoi_long(av[i]);
 		if (nb > INT_MAX || nb < INT_MIN)
 			node_error(&head);
-		node_add_front(&head, node_new(nb));
+		node = node_new(nb);
+		if (!node)
+			node_error(&head);
+		node_add_front(&head, node);
 		if (check_duplicate(head))
 			node_error(&head);
 		i++;
