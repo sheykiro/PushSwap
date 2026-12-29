@@ -34,6 +34,26 @@ int	ft_putnbr(int n)
 	return (count);
 }
 
+int	ft_putnbrfloat(float a)
+{
+	int	count;
+	int n;
+
+	n = (int)(a * 10000 + 0.5);
+	count = 0;
+	ft_putchar((n / 1000) + '0');
+	count++;
+	ft_putchar((n / 100)  % 10 + '0');
+	count++;
+	ft_putchar('.');
+	count++;
+	ft_putchar((n / 10) % 10 + '0');
+	count++;
+	ft_putchar((n % 10) + '0');
+	count++;
+	return (count);
+}
+
 int	ft_putunbr(unsigned int n)
 {
 	int	count;

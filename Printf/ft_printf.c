@@ -22,6 +22,8 @@ int	ft_route(char c, va_list ap)
 		return (ft_putptr(va_arg(ap, void *)));
 	else if (c == 'd' || c == 'i')
 		return (ft_putnbr(va_arg(ap, int)));
+	else if (c == 'f')
+		return (ft_putnbrfloat(va_arg(ap, double)));
 	else if (c == 'u')
 		return (ft_putunbr(va_arg(ap, unsigned int)));
 	else if (c == 'x')

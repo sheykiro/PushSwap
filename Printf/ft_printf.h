@@ -22,6 +22,7 @@ int	ft_putchar(int c);
 int	ft_putnbr(int n);
 int	ft_putstr(char *s);
 int	ft_putunbr(unsigned int n);
+int	ft_putnbrfloat(float n);
 int	ft_printhex(long unsigned int n, int upper);
 int	ft_putptr(void *p);
 int	is_modlstchr(const char *s);
