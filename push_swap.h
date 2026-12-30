@@ -78,5 +78,7 @@ long				ft_atoi_long(const char *nptr);
 int					check_duplicate(t_node *head);
 int					check_nb(char *s);
 int					ft_error(void);
+void	ops_iterations(char *str, int **tab);
+void	ops_iterations(char *str, int **tab);
 
 #endif
