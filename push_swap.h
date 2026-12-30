@@ -6,7 +6,7 @@
 /*   By: gcoffy <gauthier.coffy@learner.42.tech>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 20:10:53 by elubin            #+#    #+#             */
-/*   Updated: 2026/12/29 15:29:25 by gcoffy           ###   ########.fr       */
+/*   Updated: 2026/12/29 19:44:15 by gcoffy           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,6 +24,21 @@ typedef enum e_strat
 	STRAT_MEDIUM,
 	STRAT_COMPLEX
 }					t_strat;
+
+typedef enum e_opcount
+{
+	SA,
+	SB,
+	SS,
+	PA,
+	PB,
+	RA,
+	RB,
+	RR,
+	RRA,
+	RRB,
+	RRR
+}					t_opcount;
 
 typedef struct s_flags
 {
@@ -52,7 +67,7 @@ void				r(t_node **head);
 void				rr(t_node **a, t_node **b);
 void				reverse_r(t_node **head);
 void				rrr(t_node **a, t_node **b);
-void	simple_sort(t_node **a, char **str);
+void				simple_sort(t_node **a, char **str);
 t_node				*node_new(int value);
 t_node				*node_last(t_node *head);
 int					node_size(t_node *head);
